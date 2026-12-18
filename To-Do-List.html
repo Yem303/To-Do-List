@@ -1,0 +1,79 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do-List</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+    <div class="todo-app">
+        <h1>
+            To-Do-List
+            <img src="https://cdn-icons-png.flaticon.com/512/4697/4697260.png" alt="">
+        </h1>
+    </div>
+
+    <div class="input-box">
+        <input id="input-tast" type="text" placeholder="Input your task">
+        <button type="submit" onclick="addTast(event)">Add</button>
+    </div>
+    <ul class="list-item">
+    <!-- <li>
+        <p>Javascript</p>
+        <button>
+            <i class="fa-solid fa-x"></i>
+        </button>
+    </li> -->
+
+</ul>
+</div>
+</body>
+<script>
+    
+    let insertTast = JSON.parse(localStorage.getItem("tasts")) || [];
+    const addTast = (e) =>{
+        const inputTast = document.getElementById('input-tast').value;
+        e.preventDefault();
+        if(inputTast){
+             let id = Date.now();
+             let tastList = {
+                'id' : id,
+                'inputTast' : inputTast
+             }
+             insertTast.push(tastList);
+             localStorage.setItem("tasts", JSON.stringify(insertTast));
+             renderTast();
+             document.getElementById('input-tast').value = '';
+             
+        }else{
+            alert("Please Input your tast");
+            return false;
+        }
+    }
+    // remove data
+    const removeTast = (id) =>{
+        insertTast = insertTast.filter((tast) => tast.id !== id);
+        localStorage.setItem("tasts", JSON.stringify(insertTast));
+        renderTast();
+    }
+    const listItem = document.querySelector('.list-item');
+    const renderTast = () =>{
+        let tastHtml = ``;
+        insertTast.map((item,key)=>{
+            tastHtml += `
+                <li>
+                    <p>${item.inputTast}</p>
+                    <button onclick='removeTast(${item.id})'>
+                        <i class="fa-solid fa-x"></i>
+                    </button>
+                </li>
+            `;
+        });
+        listItem.innerHTML = tastHtml;
+    }
+    renderTast();
+</script>
+</html>
